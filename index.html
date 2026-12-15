@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUL — Hair Care &amp; Styling Tools</title>
+<link rel="icon" type="image/png" href="images/jul-logo-black.png">
+<meta name="description" content="JUL professional hair care and JUL PRO styling tools, developed by Gideon Cosmetics. She is JUL. Be JUL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Homemade+Apple&family=Inter+Tight:wght@500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== Brand tokens (from the JUL magazine) ===== */
+  :root{
+    --bg:#eceeed;          /* magazine paper grey */
+    --bg-alt:#e2e5e4;
+    --white:#f7f8f7;
+    --ink:#1b1b1b;
+    --muted:#5d605f;
+    --line:rgba(27,27,27,.14);
+    --repair:#e9b7c0;      /* line colours from the packaging */
+    --straight:#8fbfd6;
+    --silver:#b9b0c9;
+    --curls:#a8d4b9;
+    --head:'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --body:'Inter', system-ui, -apple-system, sans-serif;
+    --max:1280px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.045em;line-height:.95}
+  .eyebrow{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .lead{font-size:18px;color:var(--muted);max-width:520px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);transition:.25s;cursor:pointer;border-radius:999px}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-dark:hover{background:transparent;color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--white)}
+  section{padding:120px 0}
+
+  /* Top bar + nav */
+  .announce{background:var(--ink);color:var(--white);text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;font-family:var(--head);font-weight:500}
+  header{position:sticky;top:0;z-index:30;background:rgba(236,238,237,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{font-family:var(--head);font-weight:800;font-size:34px;letter-spacing:-.02em}
+  .logo img{display:block;height:44px;width:auto}
+  .foot .logo img{height:64px}
+  .cta-logo{display:block;height:84px;width:auto;margin:0 auto 34px}
+  .logo small{display:block;font-size:8.5px;letter-spacing:.32em;font-weight:500;margin-top:-4px;text-transform:uppercase}
+  .nav ul{display:flex;gap:34px;list-style:none;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  .nav ul a{position:relative}
+  .nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--ink);transition:.25s}
+  .nav ul a:hover::after{width:100%}
+  .nav .btn{padding:11px 20px;font-size:12px}
+  .menu-btn{display:none;background:none;border:0;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+
+  /* Hero */
+  .hero{padding:0}
+  .hero-banner{width:100%;aspect-ratio:16/9;max-height:86vh;overflow:hidden;margin-bottom:64px}
+  .hero-banner img{width:100%;height:100%;object-fit:cover;object-position:45% 30%}
+  @media (max-width:760px){.hero-banner{aspect-ratio:4/5;max-height:none;margin-bottom:40px}.hero-banner img{object-position:54% 30%}}
+  .hero-grid{display:block;padding-bottom:24px}
+  .hero-copy{display:grid;grid-template-columns:1.3fr 1fr;column-gap:56px;align-items:end}
+  .hero-copy .eyebrow,.hero-copy h1{grid-column:1/-1}
+  .hero-copy h1{max-width:1000px}
+  @media (max-width:960px){.hero-copy{display:block}}
+  .hero h1{font-size:clamp(54px,7.4vw,112px);margin-bottom:40px}
+  .hero-copy p{font-size:17px;color:var(--muted);max-width:430px;margin-bottom:14px}
+  .hero-copy .sig{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--ink);margin:22px 0 34px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .hero-img{position:relative;aspect-ratio:1/1.02;overflow:hidden}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .hero-img .chip{position:absolute;left:20px;bottom:20px;background:var(--white);padding:12px 16px;font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+  /* Marquee */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;white-space:nowrap;margin-top:80px}
+  .marquee-track{display:inline-flex;gap:44px;animation:scroll 34s linear infinite;font-family:var(--head);font-weight:800;font-size:30px;letter-spacing:-.03em}
+  .marquee-track span::after{content:"✦";margin-left:44px;font-size:16px;vertical-align:middle}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* Story */
+  .story{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
+  .story img{width:100%;aspect-ratio:1.25/1;object-fit:cover}
+  .story h2{font-size:clamp(44px,5.2vw,76px);margin:18px 0 28px}
+  .story p{color:var(--muted);font-size:17px;max-width:500px}
+  .story .sig{font-family:var(--head);font-weight:800;font-size:20px;color:var(--ink);margin-top:22px;letter-spacing:-.02em}
+
+  /* Section heads */
+  .in-action{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:72px}
+  .in-action img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+  .in-action figcaption{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:14px}
+  @media (max-width:600px){.in-action{gap:10px}.in-action figcaption{font-size:10px}}
+  .s-head{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;margin-bottom:64px}
+  .s-head h2{font-size:clamp(48px,6.4vw,96px)}
+  .s-head p{color:var(--muted);font-size:17px}
+
+  /* Tools */
+  .tools{background:var(--white)}
+  .tool{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+  .tool:nth-child(even) .tool-img{order:2}
+  .tool-img{background:#fff;aspect-ratio:1.45/1;display:grid;place-items:center;padding:36px;overflow:hidden}
+  .tool-img img{max-height:100%;object-fit:contain;transition:transform .6s ease}
+  .tool:hover .tool-img img{transform:scale(1.04)}
+  .tool .num{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--muted)}
+  .tool h3{font-size:clamp(34px,3.6vw,52px);margin:12px 0 18px}
+  .tool p{color:var(--muted);max-width:480px;margin-bottom:22px}
+  .specs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .specs span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500}
+  .swatches{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:-8px 0 26px}
+  .swatches i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid var(--line)}
+
+  /* Editorial */
+  .edit-head{font-size:clamp(44px,6vw,92px);max-width:1000px;margin-bottom:56px}
+  .mosaic{display:grid;grid-template-columns:1fr 2.6fr;grid-template-rows:auto auto;gap:20px}
+  .mosaic img{width:100%;height:100%;object-fit:cover}
+  .mosaic .a{grid-row:span 2}
+  .mosaic .c{display:grid;grid-template-columns:1fr 2.2fr;gap:20px;align-items:start}
+  .mosaic .c p{color:var(--muted);font-size:16px}
+  .mosaic .c p strong{color:var(--ink);font-family:var(--head);font-weight:800;font-size:20px;display:block;margin-top:18px;letter-spacing:-.02em}
+  .mosaic .c .pics{display:grid;grid-template-columns:1fr 2.2fr;gap:20px}
+
+  /* Hair care lines */
+  .care{background:var(--white)}
+  .line-block{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:64px 0;border-top:1px solid var(--line);align-items:start}
+  .line-block:nth-child(even) .line-photo{order:2}
+  .line-photo{aspect-ratio:1.5/1;overflow:hidden;background:var(--bg)}
+  .line-photo img{width:100%;height:100%;object-fit:cover}
+  .line-photo.thumbs{display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:30px 30px 0}
+  .line-photo.thumbs img{width:auto;height:85%;object-fit:contain;mix-blend-mode:multiply}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .tag i{width:12px;height:12px;border-radius:50%}
+  .line-block h3{font-size:clamp(38px,4vw,58px);margin:14px 0 14px}
+  .benefits{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .benefits span{background:var(--bg);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500}
+  .line-block p{color:var(--muted);margin-bottom:26px;max-width:520px}
+  .minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+  .mini{display:block;text-align:center}
+  .mini .ph{background:var(--bg);aspect-ratio:3/4;display:grid;place-items:center;margin-bottom:10px;transition:background .25s}
+  .mini:hover .ph{background:var(--bg-alt)}
+  .mini img{height:82%;width:auto;object-fit:contain;mix-blend-mode:multiply}
+  .mini span{font-size:13px;font-weight:500;line-height:1.35;display:block}
+
+  .line-photo-wrap{position:sticky;top:110px}
+  .prods{display:grid;gap:0;border-top:1px solid var(--line);margin-top:6px}
+  .prod{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+  .prod .ph{background:var(--bg);aspect-ratio:3/4;display:grid;place-items:center}
+  .prod .ph img{height:100%;width:100%;object-fit:contain;mix-blend-mode:multiply}
+  .prod .ph em{font-family:var(--head);font-weight:800;font-style:normal;font-size:22px;color:var(--muted)}
+  .prod h4{font-family:var(--head);font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.15}
+  .prod .meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px;font-weight:500}
+  .prod .kicker{font-family:var(--head);font-weight:700;font-style:italic;font-size:16px;margin-bottom:4px}
+  .prod p{margin:0 0 6px;font-size:15px;color:var(--muted)}
+  .prod .ritual{font-size:13px;color:var(--ink)}
+  .prod .ritual b{font-family:var(--head);letter-spacing:.1em;text-transform:uppercase;font-size:11px;margin-right:6px}
+  .prod a.more{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);display:inline-block;margin-top:10px}
+  .care-intro{background:var(--bg);padding:28px 32px;margin-bottom:8px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .care-intro strong{font-family:var(--head);font-weight:800;font-size:26px;letter-spacing:-.03em;white-space:nowrap}
+  .care-intro span{color:var(--muted);flex:1;min-width:260px}
+
+  .salon{background:var(--bg-alt);padding:90px 0}
+  .salon-grid{display:grid;grid-template-columns:1fr 2fr;gap:56px}
+  .salon h2{font-size:clamp(38px,4.4vw,64px)}
+  .salon-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .salon-list div{padding:18px 0;border-top:1px solid var(--line)}
+  .salon-list b{font-family:var(--head);font-weight:800;font-size:18px;letter-spacing:-.02em;display:block}
+  .salon-list span{color:var(--muted);font-size:14px}
+
+  .color{background:var(--bg-alt)}
+  .color-hero{width:100%;aspect-ratio:2.4/1;object-fit:cover;margin-bottom:56px}
+  .color-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .color-card img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .color-card h3{font-size:clamp(38px,4vw,58px);margin:14px 0 10px}
+  .color-card .kicker{font-family:var(--head);font-weight:700;font-style:italic;font-size:19px;margin-bottom:10px}
+  .color-card p{color:var(--muted);margin-bottom:20px}
+
+  /* Night / pool galleries */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .gallery figure{overflow:hidden}
+  .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s ease}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .g-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
+  .g-head h2{font-size:clamp(44px,6vw,92px)}
+  .g-head p{color:var(--muted);max-width:420px;font-size:17px}
+  .pool{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:20px;align-items:stretch}
+  .pool img{width:100%;height:100%;object-fit:cover}
+  .pool .txt{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+  .pool .txt p{color:var(--muted);font-size:17px}
+
+  /* CTA */
+  .cta{background:var(--ink);color:var(--white);text-align:center;padding:130px 0}
+  .cta h2{font-size:clamp(70px,13vw,200px);letter-spacing:-.06em;margin:10px 0 18px}
+  .cta p{color:rgba(247,248,247,.7);max-width:500px;margin:0 auto 40px}
+  .signup{display:flex;max-width:500px;margin:0 auto;border-bottom:1.5px solid rgba(247,248,247,.6)}
+  .signup input{flex:1;background:none;border:0;color:var(--white);font:inherit;font-size:16px;padding:16px 4px;outline:none}
+  .signup input::placeholder{color:rgba(247,248,247,.5)}
+  .signup button{background:none;border:0;color:var(--white);font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .signup-msg{margin-top:18px;font-size:14px;min-height:22px;color:var(--repair)}
+
+  footer{padding:70px 0 34px}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+  .foot p{color:var(--muted);font-size:14px;margin-top:14px;max-width:300px}
+  .foot h4{font-family:var(--head);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+  .foot ul{list-style:none;display:grid;gap:9px;color:var(--muted);font-size:14px}
+  .foot ul a:hover{color:var(--ink)}
+  .legal{display:flex;justify-content:space-between;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track{animation:none}}
+
+  @media (max-width:960px){
+    section{padding:80px 0}
+    .nav ul,.nav .btn{display:none}
+    .menu-btn{display:block}
+    .nav ul.open{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:var(--bg);padding:24px 28px;gap:18px;border-bottom:1px solid var(--line)}
+    .hero-grid,.story,.s-head,.tool,.line-block,.mosaic,.mosaic .c,.pool{grid-template-columns:1fr;gap:32px}
+    .tool:nth-child(even) .tool-img,.line-block:nth-child(even) .line-photo{order:0}
+    .mosaic .a{grid-row:auto;max-height:420px}
+    .gallery{grid-template-columns:1fr 1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .marquee{margin-top:56px}
+    .salon-grid,.salon-list,.color-grid{grid-template-columns:1fr}
+    .color-hero{aspect-ratio:1.4/1}
+    .line-photo-wrap{position:static}
+  }
+
+  /* ===== Editorial pastel edition (Dec 2026) ===== */
+  :root{
+    --bg:#fbf7f3; --bg-alt:#f6efe9; --white:#fffdfb;
+    --ink:#2e2629; --muted:#86797d; --line:rgba(46,38,41,.13);
+    --blush:#f7e1e4; --powder:#e1ebf4; --lilac:#ece4f3; --mint:#e3f0e7; --butter:#f8f0dc;
+    --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --script:'Pinyon Script', 'Snell Roundhand', cursive;
+    --head:var(--serif);
+  }
+  body{font-size:15px;letter-spacing:.005em}
+  h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;line-height:1}
+  h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
+  .eyebrow,.tag,.tool .num,.prod .meta,.foot h4,.nav ul,.btn,.announce,.in-action figcaption,.prod .ritual b,.signup button,.menu-btn{font-family:'Inter',system-ui,sans-serif;font-weight:500;letter-spacing:.2em}
+  .eyebrow{font-size:10.5px}
+  .announce{background:var(--blush);color:var(--ink);font-size:10.5px;padding:9px 16px}
+  .announce a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.announce a:hover{opacity:.7}
+  header{background:rgba(251,247,243,.88);border-bottom:1px solid var(--line)}
+  .nav ul{font-size:11px;gap:38px}
+  .nav ul a::after{height:1px}
+  .btn{font-size:11px;padding:15px 28px;border:1px solid var(--ink)}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-line{background:transparent}
+  .nav .btn{font-size:10.5px;background:var(--blush);color:var(--ink);border-color:var(--blush)}
+  .nav .btn:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+  /* hero: banner with magazine-cover overlay */
+  .hero-banner{position:relative;margin-bottom:0}
+  .hero-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(40,20,25,.38) 100%);pointer-events:none}
+  .cover-notes{position:absolute;left:0;right:0;top:9%;z-index:2;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px;max-width:var(--max);margin:0 auto;padding:0 28px;color:#fff;font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+  .cover-script{position:absolute;left:0;right:0;bottom:3%;z-index:2;text-align:center;font-family:var(--script);font-weight:400;color:#fdf6ef;font-size:clamp(56px,8vw,130px);line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.12);pointer-events:none}
+  .hero{background:var(--bg)}
+  .hero-grid{padding-top:72px}
+  .hero h1{font-size:clamp(46px,6.2vw,96px);margin-bottom:36px}
+  .hero-copy .sig,.story .sig,.mosaic .c p strong{font-family:var(--script);font-weight:400;font-size:34px;letter-spacing:0;color:var(--ink)}
+  .hero-copy p{font-size:16px}
+
+  .marquee{border-color:var(--line);background:var(--blush);margin-top:72px;padding:16px 0}
+  .marquee-track{font-family:var(--serif);font-style:italic;font-weight:300;font-size:30px;letter-spacing:0}
+  .marquee-track span::after{content:"";display:inline-block;width:36px;height:30px;background:url(images/diamond.svg) center/contain no-repeat;vertical-align:middle;position:relative;top:-2px}
+
+  /* section colour story */
+  #story{background:var(--bg)}
+  .story h2{font-size:clamp(42px,5vw,74px)}
+  .care{background:var(--white)}
+  .care-intro{background:var(--blush);border-radius:2px}
+  .care-intro strong{font-family:var(--serif);font-weight:400;font-style:italic;font-size:30px;letter-spacing:0}
+  .s-head h2,.g-head h2,.edit-head{font-size:clamp(46px,6vw,92px)}
+  .line-block h3,.color-card h3{font-size:clamp(40px,4.2vw,62px)}
+  .line-photo{background:var(--bg-alt)}
+  .benefits span{background:var(--bg-alt);font-size:12px;letter-spacing:.02em}
+  .prod .ph{background:var(--bg-alt)}
+  .prod h4{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:0}
+  .prod .kicker,.color-card .kicker{font-family:var(--serif);font-weight:400;font-style:italic;font-size:19px}
+  .prod .meta{font-size:10px}
+  .line-block:nth-child(4n+1) .line-photo{background:var(--blush)}
+  .line-block:nth-child(4n+2) .line-photo{background:var(--powder)}
+  .line-block:nth-child(4n+3) .line-photo{background:var(--lilac)}
+  .line-block:nth-child(4n+4) .line-photo{background:var(--mint)}
+  .tools{background:var(--powder)}
+  .tool{border-color:rgba(46,38,41,.1)}
+  .tool h3{font-size:clamp(36px,3.8vw,56px)}
+  .tool .num{font-size:10.5px}
+  .specs span{background:rgba(255,255,255,.6);border-color:transparent;font-size:12px}
+  .color{background:var(--lilac)}
+  .salon-list b{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:0}
+  .gallery img,.in-action img,.story img{border-radius:2px}
+
+  /* CTA in blush instead of black */
+  .cta{background:var(--blush);color:var(--ink)}
+  .cta h2{font-family:var(--script);font-weight:400;letter-spacing:0;font-size:clamp(90px,14vw,210px);margin:0 0 56px;line-height:1.1}
+  .cta p{color:var(--muted)}
+  .cta .eyebrow{color:var(--muted)!important}
+  .signup{border-bottom-color:rgba(46,38,41,.4)}
+  .signup input{color:var(--ink)}
+  .signup input::placeholder{color:var(--muted)}
+  .signup button{color:var(--ink);font-size:11px}
+  .signup-msg{color:#b0606f}
+  footer{background:var(--bg)}
+
+  @media (max-width:760px){
+    .cover-notes{grid-template-columns:1fr 1fr;font-size:9px;top:6%;row-gap:12px}
+    .cover-notes div:nth-child(3){display:none}
+    .cover-script{font-size:58px;bottom:4%}
+    .hero-grid{padding-top:48px}
+  }
+
+  /* ===== Polaroid stories ===== */
+  .pola{background:#fff;padding:12px 12px 0;box-shadow:0 2px 4px rgba(46,38,41,.06),0 14px 34px rgba(46,38,41,.13);transform:rotate(var(--r,0deg));transition:transform .4s ease,box-shadow .4s ease;position:relative;margin:0}
+  .pola:hover{transform:rotate(0deg) translateY(-6px) scale(1.02);box-shadow:0 4px 8px rgba(46,38,41,.08),0 24px 48px rgba(46,38,41,.18);z-index:3}
+  .pola img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:0!important;filter:saturate(.92) contrast(1.02)}
+  .pola figcaption{font-family:'Homemade Apple',cursive;font-weight:400;font-size:19px;color:var(--ink);text-align:center;padding:12px 6px 18px;line-height:1.5;letter-spacing:0;text-transform:none}
+  .pola .tape{position:absolute;top:-14px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:rgba(247,214,222,.75);box-shadow:0 1px 2px rgba(0,0,0,.05);z-index:2}
+  .pola:nth-child(3n+2) .tape{background:rgba(214,229,242,.8)}
+  .pola:nth-child(3n) .tape{background:rgba(230,220,242,.8)}
+  .pola-board{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 34px;padding:24px 8px 8px;align-items:start}
+  .pola-board .pola:nth-child(even){margin-top:46px}
+  .pola-board.three{grid-template-columns:repeat(3,1fr);max-width:1040px;margin:0 auto}
+  .pola-board.three .pola img{aspect-ratio:4/5}
+  .board-note{max-width:620px;margin:72px auto 0;text-align:center;color:var(--muted);font-size:16px}
+  .board-note strong{display:block;font-family:var(--script);font-weight:400;font-size:38px;color:var(--ink);margin-top:14px}
+  .story-pola{max-width:470px;justify-self:center;width:100%}
+  .story-pola .pola img{aspect-ratio:4/5}
+  @media (min-width:761px){.story{grid-template-columns:1fr 1.1fr}}
+  @media (max-width:960px){
+    .pola-board{grid-template-columns:1fr 1fr;gap:30px 20px}
+    .pola-board.three{grid-template-columns:1fr 1fr}
+    .pola-board.three .pola:last-child{grid-column:1/-1;max-width:60%;justify-self:center}
+    .pola-board .pola:nth-child(even){margin-top:28px}
+    .pola{padding:8px 8px 0}
+    .pola figcaption{font-size:14px;padding:8px 4px 12px}
+    .pola .tape{width:64px;height:20px;top:-10px}
+    .story-pola{max-width:86%}
+  }
+  .hero-banner .cover-script img.cs-mark{position:static;inset:auto;object-fit:contain;aspect-ratio:auto;max-width:none;display:inline-block;height:.6em!important;width:auto!important;margin-left:.22em;vertical-align:baseline;filter:drop-shadow(0 2px 18px rgba(0,0,0,.12))}
+</style>
+</head>
+<body>
+
+<div class="announce">Professional hair care &amp; JUL PRO tools · Developed by <a href="https://en.gcosmetics.co.il/" target="_blank" rel="noopener">Gideon Cosmetics</a></div>
+
+<header>
+  <div class="wrap nav">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+    <a href="#top" class="logo" aria-label="JUL home"><img src="images/jul-logo-black.png" alt="JUL PRO"></a>
+    <ul id="navLinks">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#care">Hair care</a></li>
+      <li><a href="#tools">Electric tools</a></li>
+      <li><a href="#color">Color</a></li>
+    </ul>
+    <a class="btn btn-dark" href="https://www.guilty.co.il/Brand/1339/JUL" target="_blank" rel="noopener">Available on Guilty</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-banner"><div class="cover-notes"><div>Movement, freedom<br>&amp; sparkle</div><div>JUL PRO hair care<br>&amp; styling tools</div><div>The winter edit<br>December 2026</div></div><div class="cover-script" aria-hidden="true">Be<img class="cs-mark" src="images/jul-mark-white.png" alt=""></div><img src="images/mag/banner-dec-2026.jpg" srcset="images/mag/banner-dec-2026-m.jpg 1360w, images/mag/banner-dec-2026.jpg 2720w" sizes="100vw" alt="Model styling her hair with the JUL PRO Straightener"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Professional hair care · JUL PRO tools</span>
+        <h1 style="margin-top:22px">Her story begins with <em>movement, freedom,</em> and sparkle.</h1>
+        <p style="max-width:520px">The JUL girl is a true individual: free-spirited, self-aware, and always in tune with her inner rhythm. She doesn't follow rules or trends. She creates them anew every day.</p>
+        <div><div class="sig" style="margin-top:0">She is JUL. Be JUL.</div>
+        <div class="hero-actions">
+          <a href="#care" class="btn btn-dark">Discover hair care</a>
+          <a href="#tools" class="btn btn-line">Discover the tools</a>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" style="padding-top:40px">
+    <div class="wrap story">
+      <div class="reveal story-pola"><figure class="pola" style="--r:-3deg"><span class="tape"></span><img src="images/mag/girl-curler.jpg" alt="Woman holding a JUL PRO curling iron" loading="lazy"><figcaption>the JUL girl ♡</figcaption></figure></div>
+      <div class="reveal">
+        <span class="eyebrow">The JUL girl</span>
+        <h2>Meet the girl who belongs to <em>herself.</em></h2>
+        <p>She's not one look, she's many. The JUL girl is spontaneous, confident, and real. She doesn't style for attention, she styles for expression. Every strand tells a story, and JUL is her voice.</p>
+        <p style="margin-top:14px">She doesn't wait for permission. She walks in and owns the room. Soft waves, bold energy, unstoppable presence.</p>
+        <div class="sig">This isn't styling. It's an attitude.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAIR CARE -->
+  <section class="care" id="care">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <div><span class="eyebrow">Hair beauty products</span><h2 style="margin-top:16px">Hair care <em>collections.</em></h2></div>
+        <p>Professional care lines, each one an answer to a real hair need. Find yours.</p>
+      </div>
+      <div class="care-intro reveal"><strong>You feel when it's JUL.</strong><span>Every formula has been renewed with pink microcapsules, conditioners and plant-based oils: argan, obliphica, hemp and hyaluronic acid. Stronger fibers, a balanced scalp, and shine that lasts.</span></div>
+      <div id="lines"></div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL: moments -->
+  <section>
+    <div class="wrap">
+      <h2 class="edit-head reveal">She's not chasing perfection. She's chasing <em>moments.</em></h2>
+      <div class="pola-board reveal">
+        <figure class="pola" style="--r:-4deg"><span class="tape"></span><img src="images/mag/beach.jpg" alt="Beach cove from above" loading="lazy"><figcaption>salt &amp; sun</figcaption></figure>
+        <figure class="pola" style="--r:3deg"><img src="images/mag/laugh.jpg" alt="Woman laughing, hair blowing in the wind" loading="lazy"><figcaption>the wind did my hair</figcaption></figure>
+        <figure class="pola" style="--r:-2deg"><img src="images/mag/running.jpg" alt="Running into the sea" loading="lazy"><figcaption>last swim of the day</figcaption></figure>
+        <figure class="pola" style="--r:4deg"><span class="tape"></span><img src="images/mag/blondes-wind.jpg" alt="Two women with windswept hair" loading="lazy"><figcaption>girls trip</figcaption></figure>
+      </div>
+      <p class="board-note reveal">The JUL girl knows beauty lives in movement: salt-touched hair, skin still warm from the sun, and a breeze that does the styling for her. Her JUL hair dryer brings that beach freedom home.<strong>Effortless is the new luxury.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="tools" id="tools">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <div><span class="eyebrow">Electric tools · JUL PRO</span><h2 style="margin-top:16px">The tools behind her <em>everyday transformation.</em></h2></div>
+        <p>All JUL styling tools are developed by Gideon Cosmetics' professional innovation team, one of the world's leading developers of professional salon technology. Decades of experience, translated into lightweight, intuitive tools for everyday use. JUL is not just a hair tool. It's an extension of your self-expression.</p>
+      </div>
+      <div class="in-action reveal">
+        <figure><img src="images/mag/rosee-curler.jpg" alt="Model curling her hair with the JUL PRO Curling Iron" loading="lazy"><figcaption>JUL PRO Curling Iron</figcaption></figure>
+        <figure><img src="images/mag/rosee-dryer.jpg" alt="Model styling her hair with the JUL PRO Hair Dryer" loading="lazy"><figcaption>JUL PRO Hair Dryer</figcaption></figure>
+      </div>
+      <div id="toolList"></div>
+    </div>
+  </section>
+
+  <!-- NIGHT -->
+  <section>
+    <div class="wrap">
+      <div class="g-head reveal">
+        <h2>She owns <em>the night.</em></h2>
+        <p>All eyes on her, not because she tries, but because she shines. The wavy look, the energy, the glow. JUL made it happen.</p>
+      </div>
+      <div class="pola-board reveal">
+        <figure class="pola" style="--r:-3deg"><span class="tape"></span><img src="images/mag/night.jpg" alt="Woman in a satin dress at night with voluminous curls" loading="lazy"><figcaption>out out</figcaption></figure>
+        <figure class="pola" style="--r:2deg"><img src="images/mag/bw-curler.jpg" alt="Black and white portrait with a JUL curling iron" loading="lazy"><figcaption>getting ready</figcaption></figure>
+        <figure class="pola" style="--r:-2deg"><img src="images/mag/be-jul.jpg" alt="Be JUL written in lipstick on a mirror" loading="lazy"><figcaption>note to self</figcaption></figure>
+        <figure class="pola" style="--r:4deg"><span class="tape"></span><img src="images/mag/bath.jpg" alt="JUL Pro Repair shampoo and mask by the bath" loading="lazy"><figcaption>sunday reset</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- POOL -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="g-head reveal">
+        <h2>By the pool, she doesn't try. She <em>glows.</em></h2>
+        <p>Her hair falls effortlessly, polished yet undone. Her secret isn't hours of styling; it's the ease of tools designed to do the work for her. With JUL, elegance feels natural: a look that's simple to make, but impossible to forget.</p>
+      </div>
+      <div class="pola-board three reveal">
+        <figure class="pola" style="--r:-3deg"><span class="tape"></span><img src="images/mag/pool.jpg" alt="Pool overlooking the sea" loading="lazy"><figcaption>pool day</figcaption></figure>
+        <figure class="pola" style="--r:2deg"><img src="images/mag/wavii-girl.jpg" alt="Woman styling hair with the pink Wavii automatic curler" loading="lazy"><figcaption>5-minute curls</figcaption></figure>
+        <figure class="pola" style="--r:-2deg"><span class="tape"></span><img src="images/mag/float.jpg" alt="Glittery pool float" loading="lazy"><figcaption>float on</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section class="color" id="color">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <div><span class="eyebrow">Hair color · JUL PRO</span><h2 style="margin-top:16px">Color, in every <em>shade of her.</em></h2></div>
+        <p>Made in Italy and enriched with four pure oils: olive to soothe the scalp, argan for softness and shine, jojoba to strengthen, and helichrysum to protect. Permanent color for commitment, demi-permanent tone for the mood of the moment.</p>
+      </div>
+      <img class="color-hero reveal" src="images/mag/color-tubes.jpg" alt="JUL PRO Color+ and JUL PRO Tone tubes">
+      <div class="color-grid">
+        <div class="color-card reveal">
+          <img src="images/mag/colorplus-boxes.jpg" alt="JUL PRO Color+ permanent hair color boxes" loading="lazy">
+          <span class="tag" style="margin-top:28px"><i style="background:#1b1b1b"></i>Permanent hair color</span>
+          <h3>JUL PRO Color+</h3>
+          <div class="kicker">Commitment, beautifully.</div>
+          <p>Rich, permanent color with high grey coverage and a glossy, true-to-tone finish. Eighty-two fashion shades, from cool and warm naturals to intense ash, gold copper, mahogany, violet and extreme blonde, each one cushioned by olive, argan, jojoba and helichrysum oils.</p>
+          <div class="specs"><span>82 shades</span><span>High grey coverage</span><span>Mix 1:1.5</span><span>Developer 3% · 6% · 9%</span><span>35 minutes</span><span>90 ml tube</span><span>Made in Italy</span></div>
+        </div>
+        <div class="color-card reveal">
+          <img src="images/mag/tone-boxes.jpg" alt="JUL PRO Tone demi-permanent color boxes" loading="lazy">
+          <span class="tag" style="margin-top:28px"><i style="background:#c9b8e6"></i>Demi-permanent tone &amp; gloss</span>
+          <h3>JUL PRO Tone</h3>
+          <div class="kicker">The 20-minute mood shift.</div>
+          <p>An ammonia-free toner and gloss for refreshing, correcting and reinventing. Fifty-two fashion shades, from soft naturals to ash-violet, copper and gold, deliver luminous tone and serious shine in twenty minutes, gentle enough for every visit.</p>
+          <div class="specs"><span>52 shades</span><span>Ammonia free</span><span>Mix 1:2</span><span>2% developer</span><span>20 minutes</span><span>Grey blending</span><span>90 ml tube</span><span>Made in Italy</span></div>
+        </div>
+      </div>
+      <div class="salon-list reveal" style="margin-top:72px">
+        <div><b>JUL Pure Bleaching Powder · High Lift 9</b><span>Up to nine levels of lift, for clean, controlled blondes. 400 g.</span></div>
+        <div><b>JUL PRO Cream Developer</b><span>20 Vol (6%) and 30 Vol (9%), the perfect partner for Color+ and Tone. 1000 ml.</span></div>
+        <div><b>JUL Professional Perm</b><span>Waving Lotion 0 for thick hair and 1 for natural hair, with hydrolyzed rice protein, plus Perm Neutralizer.</span></div>
+        <div><b>JUL PRO Effect Color Remover</b><span>Wipes that lift color stains from skin in seconds. For home and salon.</span></div>
+      </div>
+      <p class="reveal" style="color:var(--muted);margin-top:36px">For professional advice and training: <b style="color:var(--ink)">1800-225922</b> or <b style="color:var(--ink)">+972 54 681 0011</b>.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="join">
+    <div class="wrap reveal">
+      <img class="cta-logo" src="images/jul-logo-black.png" alt="JUL PRO">
+      <span class="eyebrow" style="color:rgba(247,248,247,.6)">Join the list</span>
+      <h2>Be JUL</h2>
+      <p>Be first to hear about new products, styling tips and private offers.</p>
+      <form class="signup" id="signup">
+        <input type="email" required placeholder="Your email address" aria-label="Email address">
+        <button type="submit">Subscribe →</button>
+      </form>
+      <div class="signup-msg" id="signupMsg" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="logo"><img src="images/jul-logo-black.png" alt="JUL PRO"></div><p>Professional hair care and JUL PRO styling tools, developed by Gideon Cosmetics.</p></div>
+      <div><h4>Discover</h4><ul><li><a href="#care">Hair care</a></li><li><a href="#tools">Electric tools</a></li><li><a href="#color">Hair color</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:1800225922">1-800-22-59-22</a></li><li>Sun–Thu, 8:30–17:00</li><li><a href="https://api.whatsapp.com/send?phone=972546810011" target="_blank" rel="noopener">WhatsApp · +972 54 681 0011</a></li><li><a href="mailto:ofer@gidoncosmetics.co.il">ofer@gidoncosmetics.co.il</a></li><li>5 Shildovski St., North Industrial Area, Yavne</li><li><a href="https://en.gcosmetics.co.il/contact" target="_blank" rel="noopener">gcosmetics.co.il</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/julyourhair/" target="_blank" rel="noopener">Instagram · @julyourhair</a></li><li><a href="https://www.facebook.com/profile.php?id=100042049674288" target="_blank" rel="noopener">Facebook · JUL</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> JUL by Gideon Cosmetics. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script>
+  const SHOP_URL = "https://www.guilty.co.il/Brand/1339/JUL";
+
+  // ===== Hair care lines: product names, sizes and catalog numbers from the JUL 2025 catalog =====
+  const LINES = [
+    { name:"PRO Repair", color:"var(--repair)", forWho:"For dry & damaged hair", photo:"images/mag/line-repair.jpg",
+      benefits:["Stronger hair","Deep hydration","Visible repair","Silky finish"],
+      text:"A restorative ritual for hair that has been through it all. Hyaluronic acid and hemp oil work deep within the fiber to strengthen, restore flexibility and bring back softness and shine.",
+      products:[
+        { name:"Repair Shampoo", meta:"For dry & damaged hair · 500 ml · Cat. 018123", img:"repair-shampoo", kicker:"The reset.",
+          text:"A cushiony lather laced with hyaluronic acid, hemp oil, vitamin E and shea butter that coaxes over-processed lengths back to softness, while the scalp stays calm and quenched.",
+          ritual:"Lather into wet hair, massage, rinse. Follow with the Repair Mask." },
+        { name:"Repair Hair Mask", meta:"For dry & damaged hair · 500 ml · Cat. 018134", img:"repair-mask", kicker:"Three minutes, total rescue.",
+          text:"Hyaluronic acid and hemp oil sink in for hair that feels stronger, swings softer and catches the light.",
+          ritual:"After shampoo, smooth through lengths and ends. Leave 2–3 minutes, rinse." },
+        { name:"Repair Hair Serum", meta:"For dry & damaged hair · 100 ml · Cat. 018143", img:"repair-serum", kicker:"The last step she never skips.",
+          text:"A weightless drop that seals split ends, silences static and lends a glass-like shine. Heat-styling ready.",
+          ritual:"Through lengths and ends, on clean damp or dry hair. Don't rinse. Daily." },
+        { name:"Repair Moisturizer", meta:"Leave-in · 500 ml · Cat. 018146", img:"repair-cream", kicker:"Hydration that stays for the party.",
+          text:"A leave-in veil of hyaluronic acid and hemp oil: shine on, static off, no rinsing required.",
+          ritual:"Work evenly through damp hair and ends, then style." },
+      ] },
+    { name:"PRO Nutri-Straight", color:"var(--straight)", forWho:"For straightened hair", photo:"images/mag/line-blue.jpg",
+      benefits:["Frizz control","Mirror-like shine","Fluid movement","Long-lasting smoothness"],
+      text:"Life after straightening, perfected. Sodium-free formulas with pink microcapsules and plant oils that keep the finish sleek, glossy and healthy for longer.",
+      products:[
+        { name:"Intensive Care Shampoo", meta:"Sodium-free · 500 ml · Cat. 018120", img:"straight-shampoo", kicker:"Gentle on the investment.",
+          text:"Shea butter and pink vitamin-E microcapsules condition and nourish chemically straightened hair while keeping the scalp in balance.",
+          ritual:"Lather, massage, rinse. Follow with the Intensive Care Mask." },
+        { name:"Intensive Care Hair Mask", meta:"Sodium-free · 500 ml · Cat. 018132", img:"straight-mask", kicker:"Make the sleek last.",
+          text:"Pink microcapsules, argan and obliphica oils rebuild the fiber to extend your straightening, minus split ends and static.",
+          ritual:"After washing, lengths to ends. Wait 2–3 minutes, rinse in lukewarm water. Once or twice a week." },
+        { name:"Intensive Care Hair Serum", meta:"100 ml · Cat. 018140", img:"straight-serum", kicker:"Liquid gloss.",
+          text:"A featherlight serum that polishes ends, tames static and preps for heat.",
+          ritual:"Through lengths and ends, damp or dry. Don't rinse. Daily." },
+      ] },
+    { name:"PRO Silver", color:"var(--silver)", forWho:"For blondes, greys & cool tones", photo:"images/mag/line-silver.jpg",
+      benefits:["Cool tone balance","Anti-yellow effect","Radiant brightness","Healthy-looking hair"],
+      text:"Cool-girl blonde, on demand. Violet pigments erase brassiness from blonde, highlighted and white hair, while caring for it like a treatment.",
+      products:[
+        { name:"Silver Shampoo", meta:"Neutralizes yellow tones · 500 ml · Cat. 018136", img:"silver-shampoo", kicker:"Brass, banished.",
+          text:"A purple-pigment formula that clears unwanted yellow and leaves blonde, highlighted or white hair nourished and protected.",
+          ritual:"Lather and rinse. On white or grey hair, leave 2–3 minutes first." },
+        { name:"Silver Hair Mask", meta:"Professional grade · 500 ml · Cat. 018125", img:"silver-mask", kicker:"Icy, soft, luminous.",
+          text:"Violet toning meets argan and obliphica oils to nourish lengths and balance the scalp. Salon pedigree, at home.",
+          ritual:"After the Silver Shampoo, lengths to ends. Leave 2–3 minutes, rinse." },
+      ] },
+    { name:"PRO Design", color:"var(--curls)", forWho:"Curls, volume & hold", photo:"images/mag/line-green.jpg",
+      benefits:["Defined curls","Volume","Lasting hold","No stickiness"],
+      text:"The styling wardrobe. Glazes and creams that sculpt curls with natural bounce, and finishing pieces that hold the look from first dance to last.",
+      products:[
+        { name:"Glaze Designer", meta:"Curl styling glaze · 500 ml · Cat. 18150", img:"curl-glaze", kicker:"Curls, sculpted.",
+          text:"Builds, defines and volumizes while keeping hair elastic and moving. Perfect hold, right up to the next wash.",
+          ritual:"Through damp lengths and ends. Diffuse for lasting curls." },
+        { name:"Glaze Designer Cream", meta:"Curl styling cream · 500 ml · Cat. 18153", img:"curl-glaze-cream", kicker:"The softer side of definition.",
+          text:"Shea butter and omega-rich Inca Inchi oil for supple, springy curls with all their natural movement.",
+          ritual:"Through damp lengths and ends. Diffuse." },
+        { name:"Curl Moisturizer", meta:"Leave-in · 500 ml · Cat. 018145", img:"curl-moisturizer", kicker:"Thirst-quenching definition.",
+          text:"A rich, plant-based moisturizer that defines curls and keeps frizz far away.",
+          ritual:"On damp or dry hair, no rinse. For extra hold, mix with a touch of Glaze." },
+        { name:"Strong Hair Spray", meta:"500 ml · Cat. 18163", img:"hair-spray", kicker:"The final word.",
+          text:"Pro-vitamin B and UV protection for hold and volume that last. Dries in seconds, leaves no residue.",
+          ritual:"Shake, mist from 30 cm onto dry hair." },
+        { name:"9 Amino Spray", meta:"Treatment spray", img:"amino-spray", kicker:"The everyday elixir.",
+          text:"A leave-in spray to nourish and protect, any hair, any day.", ritual:"" },
+      ] },
+  ];
+
+  // ===== Electric tools (JUL PRO) =====
+  const TOOLS = [
+    { name:"JUL PRO Hair Dryer", img:"images/tools/dryer.jpg",
+      text:"Power meets precision. Lightweight and ergonomically designed, with 2000W turbo power for salon-grade drying and exceptional control. Two interchangeable nozzles adapt to every technique.",
+      specs:["2000W turbo","2 nozzles: narrow & wide","Cool-shot button","Long-life motor","Extended cord"] },
+    { name:"JUL PRO Straightener", img:"images/tools/straightener.jpg",
+      text:"Crafted for sleek, lasting results. A refined non-slip handle and solid ceramic plates for even heat distribution deliver smooth, frizz-free hair, day after day, pass after pass.",
+      specs:["Ceramic plates","Fast PTC heating to 230°C","LCD control 160–230°C","Non-slip handle"] },
+    { name:"JUL PRO Curling Iron", img:"images/tools/curling.jpg",
+      text:"Versatile and high-performing, it creates every curl style, from soft waves to defined spirals, with a glossy ceramic barrel and digital temperature control.",
+      specs:["19 / 22 / 25 / 32 / 38 mm","Ceramic barrel","Digital 140–230°C","Safety stand","360° swivel cord"] },
+    { name:"Wavii Automatic Curling Iron", img:"images/tools/wavii-pink.jpg", colors:[["#d84f7a","Black & pink"],["#f2bfd0","Pink"]],
+      text:"Designed for precision with minimal effort. Its automatic rotating mechanism creates uniform, long-lasting curls at the touch of a button.",
+      specs:["Automatic rotation","8 heat levels 150–220°C","LCD display","Auto shut-off 60 min","3 barrels: 19 / 25 / 32 mm"] },
+  ];
+
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  document.getElementById('lines').innerHTML = LINES.map(l => `
+    <div class="line-block reveal">
+      <div class="line-photo-wrap"><div class="line-photo ${l.photo ? '' : 'thumbs'}">
+        ${l.photo ? `<img src="${l.photo}" alt="${esc(l.name)} products" loading="lazy">`
+                  : l.products.filter(p=>p.img).map(p => `<img src="images/${p.img}.jpg" alt="" loading="lazy">`).join('')}
+      </div></div>
+      <div>
+        <span class="tag"><i style="background:${l.color}"></i>${esc(l.forWho)}</span>
+        <h3>${esc(l.name)}</h3>
+        <div class="benefits">${l.benefits.map(b => `<span>${esc(b)}</span>`).join('')}</div>
+        <p>${esc(l.text)}</p>
+        <div class="prods">${l.products.map(p => `
+          <div class="prod">
+            <div class="ph">${p.img ? `<img src="images/${p.img}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<em>JUL</em>`}</div>
+            <div>
+              <h4>${esc(p.name)}</h4>
+              <div class="meta">${esc(p.meta)}</div>
+              <div class="kicker">${esc(p.kicker)}</div>
+              <p>${esc(p.text)}</p>
+              ${p.ritual ? `<div class="ritual"><b>Ritual</b>${esc(p.ritual)}</div>` : ''}
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('toolList').innerHTML = TOOLS.map((t,i) => `
+    <div class="tool reveal">
+      <div class="tool-img"><img src="${t.img}" alt="${esc(t.name)} with box" loading="lazy"></div>
+      <div>
+        <span class="num">0${i+1} / JUL PRO</span>
+        <h3>${esc(t.name)}</h3>
+        <p>${esc(t.text)}</p>
+        ${t.colors ? `<div class="swatches">${t.colors.map(c => `<i style="background:${c[0]}" title="${c[1]}"></i>`).join('')}<span>${t.colors.map(c=>c[1]).join(' · ')}</span></div>` : ''}
+        <div class="specs">${t.specs.map(s => `<span>${esc(s)}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('signupMsg').textContent = "Thanks! (Demo form: connect it to your email tool to collect sign-ups.)";
+    e.target.reset();
+  });
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold:.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
